@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Completeness Executive Summary</title>
+    <style>
+        /* ============================================================
+           EXECUTIVE REPORT TEMPLATE STYLES
+           ============================================================
+           Design Philosophy:
+           - Scannable: Executives skim, so use color to guide attention
+           - Clean: Plenty of white space, clear hierarchy
+           - Actionable: Visual indicators show what needs attention
+           ============================================================ */
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            line-height: 1.6;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #11998e;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+        
+        /* Section styling with colored left border */
+        .section {
+            margin-bottom: 35px;
+            padding: 25px;
+            border-radius: 15px;
+            background: #f8f9fa;
+            border-left: 5px solid;
+        }
+        .blue { border-color: #3498db; }
+        .green { border-color: #2ecc71; }
+        .orange { border-color: #f39c12; }
+        .red { border-color: #e74c3c; }
+        .teal { border-color: #1abc9c; }
+        
+        .section-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        /* Stat boxes for key metrics */
+        .stat-box {
+            display: inline-block;
+            background: #e8f5e9;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 10px 10px 10px 0;
+            border: 2px solid #2ecc71;
+        }
+        .stat-label {
+            font-size: 0.9em;
+            color: #666;
+            display: block;
+        }
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #2ecc71;
+        }
+        .bad-stat {
+            background: #ffebee;
+            border-color: #e74c3c;
+        }
+        .bad-stat .stat-value {
+            color: #e74c3c;
+        }
+        
+        /* Alert boxes */
+        .alert {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .critical {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th {
+            background: #11998e;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        tr:hover {
+            background: #f5f5f5;
+        }
+        
+        /* Status indicators - THE KEY TO SCANNABLE REPORTS */
+        .good { color: #2ecc71; font-weight: bold; }
+        .warning { color: #f39c12; font-weight: bold; }
+        .bad { color: #e74c3c; font-weight: bold; }
+        
+        /* Lists */
+        ul { list-style: none; padding-left: 0; }
+        li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        li:before {
+            content: "▸";
+            position: absolute;
+            left: 10px;
+            color: #11998e;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Data Completeness Analysis</h1>
+        <div class="subtitle">How Well Are Claims, HIE & Authorization Systems Capturing Events?</div>
+
+        <!-- OVERALL METRICS SECTION -->
+        <div class="section blue">
+            <div class="section-title">📊 OVERALL SNAPSHOT</div>
+            
+            <div class="stat-box">
+                <span class="stat-label">Total Inpatient Events</span>
+                <span class="stat-value">5,590</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">Claims Capture Rate</span>
+                <span class="stat-value">63.2%</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">HIE Capture Rate</span>
+                <span class="stat-value">74.6%</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">Auth Capture Rate</span>
+                <span class="stat-value">79.8%</span>
+            </div>
+        </div>
+
+        <!-- CRITICAL ISSUES SECTION -->
+        <div class="section red">
+            <div class="section-title">🚨 CRITICAL DATA GAPS</div>
+            
+            <div class="critical">
+                <strong>⚠️ MISSING DATA ALERT:</strong> We're failing to capture complete information across all three systems. This creates blind spots in care coordination and quality monitoring.
+            </div>
+
+            <ul>
+                <li><strong>2,057 events missing Claims data (37%)</strong> — Revenue and billing blind spots</li>
+                <li><strong>1,422 events missing HIE data (25%)</strong> — No clinical information sharing</li>
+                <li><strong>1,131 events missing Auth data (20%)</strong> — Care management gaps</li>
+            </ul>
+        </div>
+
+        <!-- OFFICE PERFORMANCE TABLE -->
+        <div class="section green">
+            <div class="section-title">🏢 OFFICE PERFORMANCE COMPARISON</div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Office</th>
+                        <th>Events</th>
+                        <th>Claims %</th>
+                        <th>HIE %</th>
+                        <th>Auth %</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Fredericksburg</strong></td>
+                        <td>125</td>
+                        <td class="good">81.6%</td>
+                        <td class="good">97.6%</td>
+                        <td class="good">100%</td>
+                        <td class="good">A+</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Alexandria</strong></td>
+                        <td>113</td>
+                        <td class="good">80.5%</td>
+                        <td class="good">80.5%</td>
+                        <td class="good">95.6%</td>
+                        <td class="good">A-</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Richmond</strong></td>
+                        <td>146</td>
+                        <td>71.9%</td>
+                        <td>84.2%</td>
+                        <td class="good">93.2%</td>
+                        <td class="good">B</td>
+                    </tr>
+                    <tr style="background: #ffebee;">
+                        <td><strong>Houston</strong></td>
+                        <td>117</td>
+                        <td class="warning">65.0%</td>
+                        <td class="bad">35.0%</td>
+                        <td class="good">97.4%</td>
+                        <td class="bad">D</td>
+                    </tr>
+                    <tr style="background: #ffebee;">
+                        <td><strong>San Antonio</strong></td>
+                        <td>107</td>
+                        <td class="bad">59.8%</td>
+                        <td class="bad">43.0%</td>
+                        <td class="good">101.9%</td>
+                        <td class="bad">D-</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- BEST PRACTICES SECTION -->
+        <div class="section green">
+            <div class="section-title">⭐ EXCELLENCE SPOTLIGHT</div>
+            
+            <div class="success">
+                <strong>🏆 BEST PRACTICE: Fredericksburg Office</strong><br>
+                81.6% Claims | 97.6% HIE | 100% Auth capture<br><br>
+                This office has nearly perfect data completeness. Study their workflows and replicate across other locations!
+            </div>
+        </div>
+
+        <!-- ACTION PLAN SECTION -->
+        <div class="section blue">
+            <div class="section-title">🎯 ACTION PLAN</div>
+            
+            <div style="background: #e3f2fd; padding: 20px; border-radius: 10px; margin: 15px 0;">
+                <h3 style="margin-top: 0; color: #1976d2;">🔥 IMMEDIATE (Next 30 Days)</h3>
+                <ul>
+                    <li><strong>Fix Texas HIE Integration</strong> — Houston & San Antonio are in crisis mode</li>
+                    <li><strong>Investigate Claims Capture Process</strong> — 37% missing claims = revenue leakage</li>
+                    <li><strong>Root Cause Analysis</strong> — Why does data exist but not sync across systems?</li>
+                </ul>
+            </div>
+
+            <div style="background: #fff3e0; padding: 20px; border-radius: 10px; margin: 15px 0;">
+                <h3 style="margin-top: 0; color: #f57c00;">⚡ SHORT-TERM (60-90 Days)</h3>
+                <ul>
+                    <li><strong>Replicate Fredericksburg Best Practices</strong> — Document and roll out their workflows</li>
+                    <li><strong>Implement Data Quality Dashboards</strong> — Real-time monitoring by office</li>
+                    <li><strong>Staff Training</strong> — Focus on offices below 75% in any category</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- EXECUTIVE TAKEAWAY -->
+        <div class="critical" style="font-size: 1.1em; margin-top: 30px;">
+            <strong>🎯 EXECUTIVE TAKEAWAY:</strong> We have a serious data fragmentation problem. Only 63% of events have billing data, 75% have clinical data, and Texas offices are in crisis with sub-50% HIE capture. We need immediate intervention and a 90-day improvement plan based on Fredericksburg's success model.
+        </div>
+    </div>
+</body>
+</html>
